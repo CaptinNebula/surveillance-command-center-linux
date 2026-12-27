@@ -1,0 +1,21 @@
+# Runs the dashboard in the background as your own user, without root.
+#
+#   mkdir -p ~/.config/systemd/user
+#   cp deploy/surveillance-command-center.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now surveillance-command-center
+#   sudo loginctl enable-linger "$USER"     # keep it running while you are logged out
+#
+# %h is your home folder. Change WorkingDirectory if you cloned the project somewhere else.
+
+[Unit]
+Description=Surveillance Command Center
+
+[Service]
+WorkingDirectory=%h/surveillance-command-center-linux
+ExecStart=%h/surveillance-command-center-linux/.venv/bin/python app.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
